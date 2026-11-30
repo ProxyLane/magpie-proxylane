@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProxyLane</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.svg" alt="" width="28" height="28">
+    <div class="grow">
+      <h1 data-t="title"></h1>
+      <p class="muted" data-t="lead"></p>
+    </div>
+    <div id="me" class="me">
+      <button id="connect" class="primary" data-t="connect"></button>
+    </div>
+  </header>
+
+  <section>
+    <div class="bar">
+      <h2 data-t="accountsTitle"></h2>
+      <div class="actions">
+        <button id="giveAll" data-t="giveAll" hidden></button>
+        <button id="checkAll" class="primary" data-t="checkAll"></button>
+      </div>
+    </div>
+    <p id="summary" class="summary"></p>
+    <p id="accountsNote" class="note" hidden></p>
+    <div class="scroll"><table id="accounts"><thead><tr>
+      <th data-t="colAccount"></th><th data-t="colExit"></th><th data-t="colStatus"></th><th data-t="colStatic"></th>
+    </tr></thead><tbody></tbody></table></div>
+    <p id="pasteHint" class="muted small" hidden></p>
+  </section>
+
+  <section>
+    <div class="bar">
+      <h2 data-t="mineTitle"></h2>
+      <span id="mineCount" class="muted"></span>
+    </div>
+    <div id="mineLocked" class="locked"></div>
+    <div class="scroll"><table id="mine" hidden><thead><tr>
+      <th data-t="colIp"></th><th data-t="colLabel"></th><th data-t="colUsedBy"></th><th data-t="colEnds"></th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2 data-t="buyTitle"></h2>
+    <p class="muted" data-t="buyLead"></p>
+    <div class="buy">
+      <label><span data-t="product"></span><select id="product" disabled><option data-t="productLocked"></option></select></label>
+      <label><span data-t="quantity"></span><input id="quantity" type="number" min="1" max="256" value="1"></label>
+      <label><span data-t="term"></span><select id="days"><option value="30">30</option><option value="60">60</option><option value="90">90</option><option value="360">360</option></select></label>
+    </div>
+    <p id="quote" class="quote" hidden></p>
+    <div class="bar end">
+      <button id="cancelBuy" data-t="cancel" hidden></button>
+      <button id="buy" class="primary" data-t="connectToBuy"></button>
+    </div>
+    <p id="buyNote" class="note" hidden></p>
+  </section>
+
+  <details>
+    <summary data-t="pasteTitle"></summary>
+    <p class="muted" data-t="matchLead"></p>
+    <textarea id="lines" rows="5" spellcheck="false" autocomplete="off"></textarea>
+    <div class="bar">
+      <label class="check"><input type="checkbox" id="replaceAll"> <span data-t="replaceAll"></span></label>
+      <button id="match" data-t="match"></button>
+    </div>
+    <p id="matchNote" class="note" hidden></p>
+    <div class="scroll"><table id="plan" hidden><thead><tr>
+      <th data-t="colAccount"></th><th data-t="colNewProxy"></th><th data-t="colExit"></th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+    <p id="howTo" class="muted" hidden></p>
+  </details>
+
+  <footer>
+    <p class="muted small" data-t="privacy" id="privacy"></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/vo/
+public/*.wav
+public/sfx/
+public/clean.mp4
