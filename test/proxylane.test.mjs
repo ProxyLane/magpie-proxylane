@@ -44,6 +44,8 @@ describe("signing in to ProxyLane", () => {
     expect(link.origin + link.pathname).toBe("https://proxylane.dev/oauth/authorize");
     expect(link.searchParams.get("code_challenge_method")).toBe("S256");
     expect(link.searchParams.get("scope")).toBe("mcp:use");
+    expect(link.searchParams.get("utm_source")).toBe("magpie");
+    expect(link.searchParams.get("utm_medium")).toBe("plugin");
 
     await expect(pl.finishLogin(new URLSearchParams({ code: "x", state: "forged" }))).rejects.toThrow();
     await pl.loginUrl();
