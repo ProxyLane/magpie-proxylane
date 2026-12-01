@@ -131,6 +131,16 @@ describe("service", () => {
     expect((await handler(req("/api/accounts", { headers: { origin: "null" } }))).status).toBe(200);
   });
 
+  test("answers the sandboxed page, whose origin is null, so its browser lets it read the reply", async () => {
+    const got = await handler(req("/api/accounts", { headers: { origin: "null" } }));
+    expect(got.headers.get("access-control-allow-origin")).toBe("null");
+    const preflight = await handler(req("/api/check-accounts", { method: "OPTIONS", headers: { origin: "null", "access-control-request-method": "POST", "access-control-request-headers": "content-type" } }));
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get("access-control-allow-origin")).toBe("null");
+    expect(preflight.headers.get("access-control-allow-headers")).toBe("content-type");
+    expect((await handler(req("/api/accounts"))).headers.get("access-control-allow-origin")).toBeNull();
+  });
+
   test("matches a pasted list to accounts and hides passwords except in the copy value", async () => {
     const res = await handler(req("/api/plan", { method: "POST", body: JSON.stringify({ text: "1.2.3.4:80:u:secret\nbad line" }) }));
     const body = await res.json();
