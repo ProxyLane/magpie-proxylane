@@ -141,6 +141,13 @@ describe("service", () => {
     expect((await handler(req("/api/accounts"))).headers.get("access-control-allow-origin")).toBeNull();
   });
 
+  test("the page's policy names the service itself, which a sandboxed frame's 'self' doesn't match in WebKit", async () => {
+    const policy = (await handler(req("/", { headers: { origin: "null" } }))).headers.get("content-security-policy");
+    expect(policy).toContain("script-src 'self' http://127.0.0.1:3519;");
+    expect(policy).toContain("connect-src 'self' http://127.0.0.1:3519");
+    expect(policy).not.toContain("frame-ancestors");
+  });
+
   test("matches a pasted list to accounts and hides passwords except in the copy value", async () => {
     const res = await handler(req("/api/plan", { method: "POST", body: JSON.stringify({ text: "1.2.3.4:80:u:secret\nbad line" }) }));
     const body = await res.json();
