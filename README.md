@@ -18,10 +18,8 @@
 Claude, Codex and ChatGPT accounts that leave from your own computer, or share one IP, are the ones that get flagged. This plugin shows where each account really leaves from, gives each its own clean static IP, and buys more when you run short.
 
 <p align="center">
-  <a href="https://youtu.be/3dix9-KkTjs"><img src="docs/demo.gif" alt="Check accounts, connect ProxyLane, give each account its own IP, buy more" width="100%" /></a>
+  <a href="https://youtu.be/3dix9-KkTjs"><img src="docs/demo-poster.png" alt="The plugin page: accounts, where each leaves from, and a static IP for each. Click to watch the 30-second demo" width="100%" /></a>
 </p>
-
-<p align="center"><a href="https://youtu.be/3dix9-KkTjs">▶ Watch the 30-second demo on YouTube</a></p>
 
 ## Install
 
