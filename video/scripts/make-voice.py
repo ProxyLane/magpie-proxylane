@@ -30,7 +30,8 @@ LINES = [
     ("reveal", "reveal", "ProxyLane for magpie shows where every account really leaves from.", None, 0.35),
     ("connect", "give", "Connect ProxyLane once.", None, 0.2),
     ("give", "give", "One click gives each account its own static home IP.", None, 0.4),
-    ("buy", "buy", "Short on IPs? Buy them right here, from your balance.", None, 0.4),
+    ("more", "more", "Need more IPs? Get them on ProxyLane dot dev, twenty percent off your first order.",
+     "Need more IPs? Get them on proxylane.dev, 20% off your first order.", 0.4),
     ("labels", "labels", "Every IP labeled, so you always know who uses what.", None, 0.45),
     ("end", "end", "One account. One IP. ProxyLane.", None, 0.9),
 ]

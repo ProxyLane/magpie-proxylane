@@ -12,31 +12,40 @@ const BASE = VIEW.w / VIEW.css;
 type Clip = {from: number; to: number; at: number; rate?: number};
 type Shot = {t: number; x: number; y: number; zoom: number};
 
-/** Film seconds to recording seconds: the waits for sign-in and the order are cut out. */
+/** Recording seconds where the "more IPs" part starts and ends, and how fast it plays to fit its line. */
+const MORE = {from: 16.3, to: 20.4};
+const moreRate = (MORE.to - MORE.from) / (T.labels - T.more);
+/** Film seconds at a moment of the recording's "more IPs" part. */
+const atMore = (rec: number): number => T.more + (rec - MORE.from) / moreRate;
+
+/** Film seconds to recording seconds: the wait for sign-in and the page's own scroll are cut out. */
 const CLIPS: Clip[] = [
-  {from: T.reveal, to: T.connect, at: 0.6},
+  {from: T.reveal, to: T.connect, at: 0.3},
   {from: T.connect, to: T.give, at: 3.7},
-  {from: T.give, to: T.give + 0.6, at: 13.9},
-  {from: T.give + 0.6, to: T.lanes, at: 17.25, rate: 0.8},
-  {from: T.buy, to: T.labels, at: 22.2, rate: 1.45},
-  {from: T.labels, to: T.end, at: 28.4, rate: 0.75},
+  {from: T.give, to: T.give + 0.6, at: 8.75},
+  {from: T.give + 0.6, to: T.lanes, at: 10.9, rate: 0.8},
+  {from: T.more, to: T.labels, at: MORE.from, rate: moreRate},
+  {from: T.labels, to: T.end, at: 20.4, rate: 0.58},
 ];
 
 /** Where the camera looks, in page CSS pixels, and how close. */
 const SHOTS: Shot[] = [
   {t: T.reveal, x: 640, y: 330, zoom: 1},
   {t: T.reveal + 1.4, x: 640, y: 300, zoom: 1},
-  {t: T.reveal + 2.6, x: 760, y: 250, zoom: 1.55},
-  {t: T.connect - 0.2, x: 760, y: 250, zoom: 1.55},
+  {t: T.reveal + 2.6, x: 700, y: 250, zoom: 1.45},
+  {t: T.connect - 0.2, x: 700, y: 250, zoom: 1.45},
   {t: T.connect + 0.6, x: 900, y: 150, zoom: 1.35},
-  {t: T.give + 0.4, x: 900, y: 160, zoom: 1.3},
+  {t: T.give + 0.4, x: 880, y: 160, zoom: 1.3},
   {t: T.give + 1.2, x: 780, y: 240, zoom: 1.5},
   {t: T.lanes, x: 780, y: 240, zoom: 1.5},
-  {t: T.buy, x: 760, y: 420, zoom: 1.15},
-  {t: T.buy + 1.4, x: 860, y: 560, zoom: 1.45},
-  {t: T.labels - 0.3, x: 880, y: 590, zoom: 1.55},
-  {t: T.labels + 0.6, x: 640, y: 300, zoom: 1.04},
-  {t: T.end, x: 640, y: 280, zoom: 1.1},
+  {t: T.more, x: 640, y: 380, zoom: 1.1},
+  {t: atMore(16.8), x: 470, y: 380, zoom: 1.6},
+  {t: atMore(18.0), x: 470, y: 380, zoom: 1.6},
+  {t: atMore(18.7), x: 900, y: 385, zoom: 1.6},
+  {t: atMore(19.3), x: 640, y: 395, zoom: 1.12},
+  {t: T.labels - 0.2, x: 640, y: 395, zoom: 1.12},
+  {t: T.labels + 0.8, x: 640, y: 260, zoom: 1.08},
+  {t: T.end, x: 640, y: 260, zoom: 1.1},
 ];
 
 const camera = (seconds: number): Shot => {

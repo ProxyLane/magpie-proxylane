@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/3dix9-KkTjs"><img src="https://img.shields.io/badge/demo-30--sec%20video-ff0000" alt="demo" /></a>
+  <a href="https://youtu.be/h-KoL2aid_c"><img src="https://img.shields.io/badge/demo-30--sec%20video-ff0000" alt="demo" /></a>
   <a href="https://proxylane.dev/go/magpie"><img src="https://img.shields.io/badge/website-proxylane.dev-111418" alt="website" /></a>
   <a href="https://www.npmjs.com/package/magpie-proxylane"><img src="https://img.shields.io/npm/v/magpie-proxylane?color=00b3a1" alt="npm" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8a94a3" alt="license" /></a>
@@ -20,7 +20,7 @@
 Claude, Codex and ChatGPT accounts that leave from your own computer, or share one IP, are the ones that get flagged. This plugin shows where each account really leaves from, and gives each its own clean static IP.
 
 <p align="center">
-  <a href="https://youtu.be/3dix9-KkTjs"><img src="docs/demo-poster.png" alt="The plugin page: accounts, where each leaves from, and a static IP for each. Click to watch the 30-second demo" width="100%" /></a>
+  <a href="https://youtu.be/h-KoL2aid_c"><img src="docs/demo-poster.png" alt="The plugin page: accounts, where each leaves from, and a static IP for each. Click to watch the 30-second demo" width="100%" /></a>
 </p>
 
 ## Install

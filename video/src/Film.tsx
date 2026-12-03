@@ -16,6 +16,7 @@ const SFX: {at: number; name: string; volume?: number}[] = [
   {at: T.reveal, name: 'whoosh', volume: 0.45},
   {at: T.lanes, name: 'swell', volume: 0.35},
   {at: T.lanes + 0.4, name: 'success', volume: 0.35},
+  {at: T.more + 2.0, name: 'success', volume: 0.25},
   {at: T.end, name: 'logo', volume: 0.5},
 ];
 
@@ -27,7 +28,7 @@ const Scenes: React.FC = () => {
     <>
       {seconds < T.reveal + 0.3 ? <Hook /> : null}
       {seconds >= T.reveal && seconds < T.end + 0.4 ? <Product /> : null}
-      {seconds >= T.lanes && seconds < T.buy ? <Lanes /> : null}
+      {seconds >= T.lanes && seconds < T.more ? <Lanes /> : null}
       {seconds >= T.end ? <End /> : null}
     </>
   );

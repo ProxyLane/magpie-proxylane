@@ -1,12 +1,12 @@
 {
  "voice": "af_heart",
- "total": 25.07,
+ "total": 26.851,
  "lines": [
   {
    "id": "five",
    "scene": "hook",
    "start": 0.4,
-   "duration": 1.334,
+   "duration": 1.323,
    "caption": "Five AI accounts",
    "words": [
     {
@@ -15,19 +15,19 @@
     },
     {
      "w": "AI",
-     "t": 0.308
+     "t": 0.305
     },
     {
      "w": "accounts.",
-     "t": 0.513
+     "t": 0.509
     }
    ]
   },
   {
    "id": "shared",
    "scene": "hook",
-   "start": 1.884,
-   "duration": 1.133,
+   "start": 1.873,
+   "duration": 1.12,
    "caption": "One shared IP",
    "words": [
     {
@@ -36,19 +36,19 @@
     },
     {
      "w": "shared",
-     "t": 0.246
+     "t": 0.243
     },
     {
      "w": "IP.",
-     "t": 0.64
+     "t": 0.633
     }
    ]
   },
   {
    "id": "banned",
    "scene": "hook",
-   "start": 3.216,
-   "duration": 1.45,
+   "start": 3.193,
+   "duration": 1.432,
    "caption": "That's how accounts get banned",
    "words": [
     {
@@ -57,27 +57,27 @@
     },
     {
      "w": "how",
-     "t": 0.248
+     "t": 0.244
     },
     {
      "w": "accounts",
-     "t": 0.424
+     "t": 0.419
     },
     {
      "w": "get",
-     "t": 0.778
+     "t": 0.768
     },
     {
      "w": "banned.",
-     "t": 0.955
+     "t": 0.943
     }
    ]
   },
   {
    "id": "reveal",
    "scene": "reveal",
-   "start": 5.117,
-   "duration": 3.719,
+   "start": 5.075,
+   "duration": 3.686,
    "caption": "ProxyLane for magpie shows where every account really leaves from",
    "words": [
     {
@@ -86,47 +86,47 @@
     },
     {
      "w": "for",
-     "t": 0.499
+     "t": 0.494
     },
     {
      "w": "magpie",
-     "t": 0.726
+     "t": 0.719
     },
     {
      "w": "shows",
-     "t": 1.088
+     "t": 1.079
     },
     {
      "w": "where",
-     "t": 1.406
+     "t": 1.393
     },
     {
      "w": "every",
-     "t": 1.723
+     "t": 1.708
     },
     {
      "w": "account",
-     "t": 2.041
+     "t": 2.023
     },
     {
      "w": "really",
-     "t": 2.449
+     "t": 2.427
     },
     {
      "w": "leaves",
-     "t": 2.812
+     "t": 2.787
     },
     {
      "w": "from.",
-     "t": 3.175
+     "t": 3.146
     }
    ]
   },
   {
    "id": "connect",
    "scene": "give",
-   "start": 9.186,
-   "duration": 1.535,
+   "start": 9.111,
+   "duration": 1.503,
    "caption": "Connect ProxyLane once",
    "words": [
     {
@@ -135,19 +135,19 @@
     },
     {
      "w": "ProxyLane",
-     "t": 0.432
+     "t": 0.423
     },
     {
      "w": "once.",
-     "t": 0.96
+     "t": 0.939
     }
    ]
   },
   {
    "id": "give",
    "scene": "give",
-   "start": 10.921,
-   "duration": 3.204,
+   "start": 10.813,
+   "duration": 3.14,
    "caption": "One click gives each account its own static home IP",
    "words": [
     {
@@ -156,96 +156,104 @@
     },
     {
      "w": "click",
-     "t": 0.236
+     "t": 0.231
     },
     {
      "w": "gives",
-     "t": 0.565
+     "t": 0.554
     },
     {
      "w": "each",
-     "t": 0.895
+     "t": 0.877
     },
     {
      "w": "account",
-     "t": 1.178
+     "t": 1.154
     },
     {
      "w": "its",
-     "t": 1.602
+     "t": 1.57
     },
     {
      "w": "own",
-     "t": 1.837
+     "t": 1.801
     },
     {
      "w": "static",
-     "t": 2.073
+     "t": 2.032
     },
     {
      "w": "home",
-     "t": 2.45
+     "t": 2.401
     },
     {
      "w": "IP.",
-     "t": 2.733
+     "t": 2.678
     }
    ]
   },
   {
-   "id": "buy",
-   "scene": "buy",
-   "start": 14.525,
-   "duration": 3.019,
-   "caption": "Short on IPs? Buy them right here, from your balance",
+   "id": "more",
+   "scene": "more",
+   "start": 14.353,
+   "duration": 5.165,
+   "caption": "Need more IPs? Get them on proxylane.dev, 20% off your first order",
    "words": [
     {
-     "w": "Short",
+     "w": "Need",
      "t": 0.0
     },
     {
-     "w": "on",
-     "t": 0.278
+     "w": "more",
+     "t": 0.341
     },
     {
      "w": "IPs?",
-     "t": 0.437
+     "t": 0.681
     },
     {
-     "w": "Buy",
-     "t": 0.874
+     "w": "Get",
+     "t": 1.305
     },
     {
      "w": "them",
-     "t": 1.073
-    },
-    {
-     "w": "right",
-     "t": 1.311
-    },
-    {
-     "w": "here,",
      "t": 1.589
     },
     {
-     "w": "from",
-     "t": 1.946
+     "w": "on",
+     "t": 1.93
+    },
+    {
+     "w": "proxylane.dev,",
+     "t": 2.157
+    },
+    {
+     "w": "20%",
+     "t": 3.122
+    },
+    {
+     "w": "off",
+     "t": 3.406
     },
     {
      "w": "your",
-     "t": 2.185
+     "t": 3.689
     },
     {
-     "w": "balance.",
-     "t": 2.423
+     "w": "first",
+     "t": 4.03
+    },
+    {
+     "w": "order.",
+     "t": 4.427
     }
    ]
   },
   {
    "id": "labels",
    "scene": "labels",
-   "start": 17.944,
-   "duration": 3.139,
+   "start": 19.919,
+   "duration": 3.015,
    "caption": "Every IP labeled, so you always know who uses what",
    "words": [
     {
@@ -254,47 +262,47 @@
     },
     {
      "w": "IP",
-     "t": 0.318
+     "t": 0.306
     },
     {
      "w": "labeled,",
-     "t": 0.5
+     "t": 0.481
     },
     {
      "w": "so",
-     "t": 1.046
+     "t": 1.005
     },
     {
      "w": "you",
-     "t": 1.228
+     "t": 1.18
     },
     {
      "w": "always",
-     "t": 1.456
+     "t": 1.398
     },
     {
      "w": "know",
-     "t": 1.82
+     "t": 1.748
     },
     {
      "w": "who",
-     "t": 2.093
+     "t": 2.01
     },
     {
      "w": "uses",
-     "t": 2.32
+     "t": 2.229
     },
     {
      "w": "what.",
-     "t": 2.593
+     "t": 2.491
     }
    ]
   },
   {
    "id": "end",
    "scene": "end",
-   "start": 21.533,
-   "duration": 2.637,
+   "start": 23.384,
+   "duration": 2.567,
    "caption": "One account. One IP. ProxyLane",
    "words": [
     {
@@ -303,19 +311,19 @@
     },
     {
      "w": "account.",
-     "t": 0.254
+     "t": 0.247
     },
     {
      "w": "One",
-     "t": 1.014
+     "t": 0.987
     },
     {
      "w": "IP.",
-     "t": 1.268
+     "t": 1.234
     },
     {
      "w": "ProxyLane.",
-     "t": 1.775
+     "t": 1.728
     }
    ]
   }

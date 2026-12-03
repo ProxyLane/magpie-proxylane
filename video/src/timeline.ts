@@ -37,7 +37,7 @@ export const T = {
   connect: startOf('connect') - 0.1,
   give: startOf('give') - 0.2,
   lanes: startOf('give') + 1.9,
-  buy: startOf('buy') - 0.25,
+  more: startOf('more') - 0.25,
   labels: startOf('labels') - 0.2,
   end: startOf('end') - 0.3,
   total: TOTAL_SECONDS,

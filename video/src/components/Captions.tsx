@@ -8,7 +8,7 @@ const EMPHASIS: Record<string, string[]> = {
   reveal: ['every', 'account', 'really', 'leaves', 'from.'],
   connect: ['once'],
   give: ['One', 'click', 'own', 'static', 'home', 'IP'],
-  buy: ['Buy', 'right', 'here,'],
+  more: ['proxylane.dev,', '20%', 'off', 'first', 'order'],
   labels: ['labeled,', 'who', 'uses', 'what'],
 };
 

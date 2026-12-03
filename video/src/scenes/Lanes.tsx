@@ -19,7 +19,7 @@ export const Lanes: React.FC = () => {
   const {fps} = useVideoConfig();
   const at = sec(T.lanes);
   const fadeIn = interpolate(frame, [at, at + 6], [0, 1], clamp);
-  const fadeOut = interpolate(frame, [sec(T.buy) - 6, sec(T.buy)], [1, 0], clamp);
+  const fadeOut = interpolate(frame, [sec(T.more) - 6, sec(T.more)], [1, 0], clamp);
   return (
     <AbsoluteFill style={{background: color.canvas, fontFamily, opacity: fadeIn * fadeOut}}>
       <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
