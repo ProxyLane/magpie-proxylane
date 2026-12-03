@@ -1,6 +1,6 @@
 {
   "name": "magpie-proxylane",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "One static IP per AI account in magpie: see where each account leaves from and give each its own ProxyLane static IP.",
   "type": "module",
   "main": "./index.mjs",

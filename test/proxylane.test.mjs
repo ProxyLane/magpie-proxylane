@@ -123,6 +123,8 @@ describe("static IPs", () => {
     const state = await (await route(new Request("http://127.0.0.1:3519/api/proxylane"), new URL("http://127.0.0.1:3519/api/proxylane"))).json();
     expect(state).toMatchObject({ connected: true, email: "me@x.com" });
     expect(state).not.toHaveProperty("balanceUsd");
+    // The list the page shows has no full proxy address: its password only goes out on Copy.
+    expect(state.ips.every((ip) => ip.url === undefined && ip.masked)).toBe(true);
 
     const plan = await (await route(new Request("http://127.0.0.1:3519/api/proxylane/plan", { method: "POST", body: "{}" }), new URL("http://127.0.0.1:3519/api/proxylane/plan"))).json();
     expect(plan.plan.map((p) => [p.account, p.keep, p.ip])).toEqual([["me@x.com", true, null], ["ops@x.com", false, "2.2.2.2"]]);

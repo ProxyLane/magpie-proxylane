@@ -116,14 +116,20 @@ describe("checks", () => {
 describe("service", () => {
   const port = 3519;
   const accounts = [{ provider: "claude", providerName: "Claude", account: "a@x.com", level: "system", proxy: "", direct: true }];
+  const token = "t".repeat(64);
   const handler = createHandler({
     port,
+    token,
     deps: {
       readMagpie: async () => ({ gateway: "127.0.0.1:3425", gatewayError: "", accounts }),
       checkExit: async (proxy) => (proxy ? { ok: true, ip: "5.6.7.8", country: "US" } : { ok: true, ip: "9.9.9.9" }),
     },
   });
-  const req = (path, init = {}) => new Request(`http://127.0.0.1:${port}${path}`, { ...init, headers: { host: `127.0.0.1:${port}`, ...(init.headers ?? {}) } });
+  /** A request from the page: /api/ paths carry the token unless `bare` is set. */
+  const req = (path, init = {}, { bare = false } = {}) => {
+    const withToken = path.startsWith("/api/") && !bare ? `${path}${path.includes("?") ? "&" : "?"}k=${token}` : path;
+    return new Request(`http://127.0.0.1:${port}${withToken}`, { ...init, headers: { host: `127.0.0.1:${port}`, ...(init.headers ?? {}) } });
+  };
 
   test("turns away other sites and other Host names", async () => {
     expect((await handler(req("/api/accounts", { headers: { origin: "https://evil.example" } }))).status).toBe(403);
@@ -139,6 +145,33 @@ describe("service", () => {
     expect(preflight.headers.get("access-control-allow-origin")).toBe("null");
     expect(preflight.headers.get("access-control-allow-headers")).toBe("content-type");
     expect((await handler(req("/api/accounts"))).headers.get("access-control-allow-origin")).toBeNull();
+  });
+
+  test("another website's sandboxed frame (Origin: null) without the token gets 403 on every /api/ route", async () => {
+    for (const path of ["/api/accounts", "/api/proxylane", "/api/check-accounts", "/api/proxylane/assign", "/api/plan"]) {
+      const method = path === "/api/accounts" || path === "/api/proxylane" ? "GET" : "POST";
+      const got = await handler(req(path, { method, headers: { origin: "null" }, ...(method === "POST" ? { body: "{}" } : {}) }, { bare: true }));
+      expect(got.status).toBe(403);
+      expect(await got.json()).toEqual({ error: "stale token", reload: true });
+    }
+    const wrong = await handler(req(`/api/accounts?k=${"x".repeat(64)}`, { headers: { origin: "null" } }, { bare: true }));
+    expect(wrong.status).toBe(403);
+  });
+
+  test("the token is only in the page's HTML, which carries no CORS header, so no other page can read it", async () => {
+    const page = await handler(req("/", { headers: { origin: "null" } }));
+    expect(await page.text()).toContain(`<meta name="proxylane-token" content="${token}">`);
+    expect(page.headers.get("access-control-allow-origin")).toBeNull();
+    const script = await handler(req("/app.js", { headers: { origin: "null" } }));
+    expect(await script.text()).not.toContain(token);
+  });
+
+  test("each start has its own token", async () => {
+    const page = async (h) => (await (await h(req("/"))).text()).match(/proxylane-token" content="([0-9a-f]+)"/)[1];
+    const a = await page(createHandler({ port, deps: { readMagpie: async () => ({ accounts: [] }) } }));
+    const b = await page(createHandler({ port, deps: { readMagpie: async () => ({ accounts: [] }) } }));
+    expect(a).toHaveLength(64);
+    expect(a).not.toBe(b);
   });
 
   test("the page's policy names the service itself, which a sandboxed frame's 'self' doesn't match in WebKit", async () => {
@@ -161,5 +194,13 @@ describe("service", () => {
     const body = await (await handler(req("/api/check-accounts", { method: "POST", body: "{}" }))).json();
     expect(body.accounts[0].issues).toEqual(["direct"]);
     expect(body.own.ip).toBe("9.9.9.9");
+  });
+});
+
+describe("version", () => {
+  test("the MCP client names the version in package.json", async () => {
+    const { VERSION } = await import("../lib/proxylane.mjs");
+    const pkg = JSON.parse(await Bun.file(new URL("../package.json", import.meta.url)).text());
+    expect(VERSION).toBe(pkg.version);
   });
 });

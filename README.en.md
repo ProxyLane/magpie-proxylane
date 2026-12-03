@@ -35,7 +35,7 @@ Then open **Plugins › ProxyLane** in magpie.
 
 | | |
 |---|---|
-| 🔍 **Check** | Every account's real exit IP and country, checked when you open the page. No proxy and shared IP are flagged. |
+| 🔍 **Check** | Press **Check all accounts** to see every account's real exit IP and country. No proxy and shared IP are flagged. |
 | 🔗 **Connect** | Sign in to ProxyLane once in your browser. No API keys. |
 | 🎯 **Give** | One click picks a free static IP for every account that needs one. Copy it into the account's proxy in magpie. |
 | 🏷️ **Labels** | Your static IPs with their labels and who uses each. An IP you give an account is named after it; your own labels stay. |
@@ -46,7 +46,7 @@ Have proxies from somewhere else? Paste a list under **Have proxies from somewhe
 ## Privacy
 
 - Account emails, keys and prompts never leave your computer.
-- Exit IPs come from `proxylane.dev/tools/api/my-ip`, asked through each proxy.
+- When you press **Check all accounts**, the plugin asks `proxylane.dev/tools/api/my-ip` once directly (this computer's address) and once through each account's proxy (its exit address). Nothing is checked until you press it.
 - Signed in, the plugin uses ProxyLane's MCP tools to read your static IPs and set their labels. The sign-in token stays in magpie's config folder, readable by you only.
 - The page is served on `127.0.0.1:3519` (option `port`) and answers this computer only.
 

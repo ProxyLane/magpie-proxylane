@@ -55,6 +55,7 @@ const T = {
     stSocks: "Not checked",
     tipSocks: "SOCKS5 can't be checked here; add the HTTP address.",
     notChecked: "Not checked",
+    checkFirst: "Press Check all accounts to see where each account leaves from.",
     pick: "Choose an IP…",
     noFree: "Get more below",
     copyFor: "Copy",
@@ -104,8 +105,8 @@ const T = {
     loginWrong: "wrong login or password",
     sameCountry: "All in {country}.",
     howTo: "To set one: in magpie open Providers › {provider} › Proxy, pick the account's line, choose Custom, paste the address and Save. Then press Check all accounts above.",
-    privacy: "Account emails, keys and prompts never leave this computer.",
-    privacyTip: "Exit IPs come from proxylane.dev/tools/api/my-ip through each proxy. An IP you give an account is named after the account's label in ProxyLane.",
+    privacy: "Check all accounts asks proxylane.dev for this computer's address and each proxy's exit address. Account emails, keys and prompts never leave this computer.",
+    privacyTip: "The check calls proxylane.dev/tools/api/my-ip once directly and once through each account's proxy. An IP you give an account is named after the account's label in ProxyLane.",
     error: "Something went wrong: {error}",
   },
   zh: {
@@ -157,6 +158,7 @@ const T = {
     stSocks: "未检查",
     tipSocks: "这里无法检查 SOCKS5，请填 HTTP 地址。",
     notChecked: "未检查",
+    checkFirst: "点击“检查所有账号”，查看每个账号从哪个 IP 出去。",
     pick: "选择 IP…",
     noFree: "在下面获取",
     copyFor: "复制",
@@ -206,8 +208,8 @@ const T = {
     loginWrong: "用户名或密码错误",
     sameCountry: "全部在 {country}。",
     howTo: "设置方法：在 magpie 打开 供应商 › {provider} › 代理，选该账号那一行，选“自定义”，粘贴地址并保存。然后点上面的“检查所有账号”。",
-    privacy: "账号邮箱、密钥和对话内容不会离开本机。",
-    privacyTip: "出口 IP 通过每个代理访问 proxylane.dev/tools/api/my-ip 获得。分配给账号的 IP 会在 ProxyLane 用账号标签命名。",
+    privacy: "“检查所有账号”会向 proxylane.dev 查询本机地址和每个代理的出口地址。账号邮箱、密钥和对话内容不会离开本机。",
+    privacyTip: "检查会直接访问一次 proxylane.dev/tools/api/my-ip，并通过每个账号的代理各访问一次。分配给账号的 IP 会在 ProxyLane 用账号标签命名。",
     error: "出错了：{error}",
   },
 };
@@ -278,9 +280,20 @@ function statusCell(row) {
 }
 const healthy = (row) => row.check?.ok && !(row.issues ?? []).length && !row.direct;
 
+/** The service writes a per-start token into this page; every /api/ call carries it. */
+const TOKEN = document.querySelector('meta[name="proxylane-token"]')?.content || "";
+
 async function api(path, body) {
-  const res = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const url = `${path}${path.includes("?") ? "&" : "?"}k=${encodeURIComponent(TOKEN)}`;
+  const res = await fetch(url, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
+  // The service restarted and has a new token: load the page again once to take it.
+  if (res.status === 403 && data.reload && !params.has("reauth")) {
+    const again = new URL(location.href);
+    again.searchParams.set("reauth", "1");
+    location.replace(again.toString());
+    return new Promise(() => {});
+  }
   if (res.status === 401) {
     state.pl = { connected: false, ips: [] };
     renderMe();
@@ -337,7 +350,7 @@ function renderMe() {
     );
   }
   for (const b of document.querySelectorAll("button.connect")) b.onclick = () => connect(b);
-  $("giveAll").hidden = !state.pl.connected || !state.accounts.length;
+  $("giveAll").hidden = !state.pl.connected || !state.accounts.some((row) => row.check);
 }
 
 async function connect(button) {
@@ -405,6 +418,7 @@ function staticCell(row) {
     return td;
   }
   const chosen = state.chosen.get(keyOf(row));
+  if (!row.check && !chosen) return td;
   if (healthy(row) && !chosen) return td;
   const options = [...freeIps(), ...state.pl.ips.filter((ip) => chosen && !ip.pending && ip.ip === chosen)];
   if (!options.length && !chosen) {
@@ -448,8 +462,8 @@ function renderAccounts() {
   const checked = state.accounts.filter((row) => row.check);
   const need = checked.filter((row) => !healthy(row)).length;
   const pasting = checked.filter((row) => state.copied.has(keyOf(row)) && row.check?.ip !== state.chosen.get(keyOf(row))).length;
-  $("summary").textContent = checked.length ? (need ? t("needIp", { n: need, total: checked.length }) + (pasting ? ` ${t("pastingNow", { n: pasting })}` : "") : t("allGood")) : "";
-  $("summary").className = need ? "summary bad" : "summary good";
+  $("summary").textContent = checked.length ? (need ? t("needIp", { n: need, total: checked.length }) + (pasting ? ` ${t("pastingNow", { n: pasting })}` : "") : t("allGood")) : state.accounts.length ? t("checkFirst") : "";
+  $("summary").className = !checked.length ? "summary muted" : need ? "summary bad" : "summary good";
   $("accounts").hidden = !state.accounts.length;
   for (const row of state.accounts) {
     body.append(el("tr", {}, accountCell(row), exitCell(row), statusCell(row), staticCell(row)));
@@ -604,5 +618,5 @@ $("checkAll").onclick = () => busy($("checkAll"), "checking", async () => {
 $("match").onclick = () => busy($("match"), "matching", async () => renderPlan(await api("api/plan", { text: $("lines").value, replaceAll: $("replaceAll").checked })));
 
 api("api/accounts")
-  .then((data) => { applyAccounts(data); renderAll(); refreshProxyLane(); $("checkAll").click(); })
+  .then((data) => { applyAccounts(data); renderAll(); refreshProxyLane(); })
   .catch((e) => showNote("accountsNote", t("error", { error: e.message })));
