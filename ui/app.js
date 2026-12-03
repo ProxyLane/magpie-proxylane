@@ -17,18 +17,15 @@ const T = {
     pastingNow: "{n} copied, waiting for paste in magpie.",
     stillFrom: "Still leaves from {where}.",
     daysLeft: "{n} days",
-    noNameless: "Your free IPs all have names, so none were picked. Pick one by hand, or buy {n} below.",
+    noNameless: "Your free IPs all have names, so none were picked. Pick one by hand, or get {n} more below.",
     allGood: "Every account has its own IP.",
     signOut: "Sign out",
-    balance: "Balance {usd}",
-    reserved: "+{usd} reserved for orders",
-    picked: "Picked {k} free {ipWord}; {n} more needed below.",
+    picked: "Picked {k} free {ipWord}; get {n} more below.",
     pickedAll: "Picked {k} free {ipWord}. Every account is covered.",
     covered: "Every account has an IP or one on the way.",
     onTheWay: "⏳ IP on the way",
     late: "Taking long?",
     help: "Help",
-    nothingToBuy: "Every account is covered. Buy more only for new accounts.",
     accountsTitle: "Your accounts",
     checkAll: "Check all accounts",
     checking: "Checking…",
@@ -59,7 +56,7 @@ const T = {
     tipSocks: "SOCKS5 can't be checked here; add the HTTP address.",
     notChecked: "Not checked",
     pick: "Choose an IP…",
-    noFree: "Buy below",
+    noFree: "Get more below",
     copyFor: "Copy",
     copied: "Copied",
     pasteHint: "Copied. In magpie: Providers › {provider} › Proxy › this account › Custom › paste › Save.",
@@ -74,34 +71,18 @@ const T = {
     colUsedBy: "Used by",
     colEnds: "Left",
     freeIp: "free",
-    buyTitle: "Buy static IPs",
-    buyLead: "Home ISP IPs that never change. Paid from your balance.",
-    product: "Country and use",
-    productLocked: "Connect to see prices",
-    quantity: "IPs",
-    term: "Days",
-    connectToBuy: "Connect ProxyLane to buy",
-    pricing: "Pricing…",
-    buyFor: "Buy {n} {ipWord} for {usd}",
+    getTitle: "Need more static IPs?",
+    getLead: "Home ISP IPs that never change, one per account. Order them on proxylane.dev; they show up here once ready.",
+    getIps: "Get static IPs on proxylane.dev ↗",
+    getOpened: "Opened proxylane.dev in your browser. New IPs appear under Your static IPs when they're ready.",
     ip1: "IP",
     ipMany: "IPs",
-    confirmBuy: "Confirm: pay {usd} from balance",
-    cancel: "Cancel",
     stWaiting: "Paste in magpie",
     tipWaiting: "Copied, not in use yet.",
     steps: "In magpie: Providers › {provider} › Proxy › {account} › Custom › paste › Save",
     recheck: "Done, check again",
     preparing: "Preparing {n} {ipWord}, usually 5–30 min",
     waitingUse: "{who} (not applied)",
-    atLeastOne: "At least 1 IP.",
-    discount: "{pct}% off",
-    addAndBuy: "Add {usd} to the balance",
-    buying: "Buying…",
-    quoteLine: "{n} × {name}, {days} days: {total} ({perIp} per IP a month). Balance after: {after}.",
-    shortLine: "{n} × {name}, {days} days: {total}. Your balance is {usd}, {short} short. Add it with card, PayPal or crypto in the browser, then press Buy.",
-    bought: "Ordered {n} {ipWord} for {usd}. Ready in 5–30 min.",
-    frozen: "Your balance is under payment review. Contact ProxyLane support before ordering.",
-    lowStock: "Low stock: it is issued after restock, and the money stays reserved, not spent, until then.",
     pasteTitle: "Have proxies from somewhere else?",
     matchLead: "Paste one proxy per line. Each is checked first, then matched to an account, one each.",
     placeholder: "host:port:user:pass\nhttp://user:pass@host:port",
@@ -132,18 +113,15 @@ const T = {
     pastingNow: "{n} 个已复制，等待在 magpie 粘贴。",
     stillFrom: "目前仍从 {where} 出去。",
     daysLeft: "{n} 天",
-    noNameless: "空闲 IP 都有名字，未自动选择。可手动选择，或在下面购买 {n} 个。",
+    noNameless: "空闲 IP 都有名字，未自动选择。可手动选择，或在下面再获取 {n} 个。",
     allGood: "每个账号都有独立 IP。",
     signOut: "退出",
-    balance: "余额 {usd}",
-    reserved: "另有 {usd} 为订单冻结",
-    picked: "已选 {k} 个空闲 IP，还需在下面购买 {n} 个。",
+    picked: "已选 {k} 个空闲 IP，还需在下面再获取 {n} 个。",
     pickedAll: "已选 {k} 个空闲 IP，所有账号都已覆盖。",
     covered: "每个账号都有 IP，或有 IP 正在准备。",
     onTheWay: "⏳ IP 准备中",
     late: "等太久？",
     help: "帮助",
-    nothingToBuy: "所有账号都已覆盖。仅在新增账号时再购买。",
     accountsTitle: "你的账号",
     checkAll: "检查所有账号",
     checking: "检查中…",
@@ -174,7 +152,7 @@ const T = {
     tipSocks: "这里无法检查 SOCKS5，请填 HTTP 地址。",
     notChecked: "未检查",
     pick: "选择 IP…",
-    noFree: "在下面购买",
+    noFree: "在下面获取",
     copyFor: "复制",
     copied: "已复制",
     pasteHint: "已复制。在 magpie：供应商 › {provider} › 代理 › 该账号 › 自定义 › 粘贴 › 保存。",
@@ -189,34 +167,18 @@ const T = {
     colUsedBy: "使用者",
     colEnds: "剩余",
     freeIp: "空闲",
-    buyTitle: "购买静态 IP",
-    buyLead: "不会变的家庭宽带 IP，用余额支付。",
-    product: "国家和用途",
-    productLocked: "连接后查看价格",
-    quantity: "IP 数",
-    term: "天数",
-    connectToBuy: "连接 ProxyLane 购买",
-    pricing: "计算价格…",
-    buyFor: "购买 {n} 个 IP，{usd}",
+    getTitle: "需要更多静态 IP？",
+    getLead: "不会变的家庭宽带 IP，一个账号一个。在 proxylane.dev 下单，就绪后会显示在这里。",
+    getIps: "前往 proxylane.dev 获取静态 IP ↗",
+    getOpened: "已在浏览器打开 proxylane.dev。新 IP 就绪后会出现在“你的静态 IP”里。",
     ip1: "IP",
     ipMany: "IP",
-    confirmBuy: "确认：从余额支付 {usd}",
-    cancel: "取消",
     stWaiting: "去 magpie 粘贴",
     tipWaiting: "已复制，尚未使用。",
     steps: "在 magpie：供应商 › {provider} › 代理 › {account} › 自定义 › 粘贴 › 保存",
     recheck: "完成，重新检查",
     preparing: "正在准备 {n} 个 IP，通常 5–30 分钟",
     waitingUse: "{who}（未生效）",
-    atLeastOne: "至少 1 个 IP。",
-    discount: "优惠 {pct}%",
-    addAndBuy: "充值 {usd}",
-    buying: "购买中…",
-    quoteLine: "{n} × {name}，{days} 天：{total}（每 IP 每月 {perIp}）。购买后余额：{after}。",
-    shortLine: "{n} × {name}，{days} 天：{total}。余额 {usd}，差 {short}。在浏览器用银行卡、PayPal 或加密货币充值后再点购买。",
-    bought: "已下单 {n} 个 IP，{usd}。5–30 分钟内就绪。",
-    frozen: "余额正在付款审核中。下单前请联系 ProxyLane 客服。",
-    lowStock: "库存不足：补货后发放，在此之前款项只冻结不扣除。",
     pasteTitle: "有其他来源的代理？",
     matchLead: "每行粘贴一个代理。先逐个检查，再按一个账号一个代理分配。",
     placeholder: "host:port:user:pass\nhttp://user:pass@host:port",
@@ -248,11 +210,10 @@ document.getElementById("lines").placeholder = t("placeholder");
 document.getElementById("privacy").title = t("privacyTip");
 
 const $ = (id) => document.getElementById(id);
-const usd = (n) => `$${Number(n || 0).toFixed(2)}`;
 const ipWord = (n) => t(Number(n) === 1 ? "ip1" : "ipMany");
 const COLORS = { gray: "#8a94a3", red: "#dc2626", orange: "#ea580c", amber: "#d97706", yellow: "#ca8a04", green: "#16a34a", teal: "#0d9488", cyan: "#0891b2", blue: "#2563eb", indigo: "#4f46e5", purple: "#9333ea", violet: "#7c3aed", pink: "#db2777" };
 
-const state = { accounts: [], own: null, gatewayError: "", pl: { connected: false, ips: [] }, chosen: new Map(), copied: new Set(), products: [], quote: null, confirming: false };
+const state = { accounts: [], own: null, gatewayError: "", pl: { connected: false, ips: [] }, chosen: new Map(), copied: new Set() };
 const keyOf = (row) => `${row.provider}\u0000${row.account}`;
 
 function el(tag, props = {}, ...kids) {
@@ -359,7 +320,7 @@ function renderMe() {
     me.append(b);
   } else {
     me.append(
-      el("div", { className: "who" }, el("div", { className: "label", textContent: state.pl.email }), el("div", { className: "muted small", textContent: t("balance", { usd: usd(state.pl.balanceUsd) }) }), state.pl.reservedUsd > 0 ? el("div", { className: "muted small", textContent: t("reserved", { usd: usd(state.pl.reservedUsd) }) }) : null),
+      el("div", { className: "who" }, el("div", { className: "label", textContent: state.pl.email })),
       el("button", { textContent: t("signOut"), onclick: async () => { await api("api/proxylane/logout", {}); state.pl = { connected: false, ips: [] }; state.chosen.clear(); renderAll(); } }),
     );
   }
@@ -385,7 +346,6 @@ async function connect(button) {
         state.pl = s;
         showNote("accountsNote", "");
         renderAll();
-        loadProducts();
         return;
       }
     }
@@ -407,7 +367,6 @@ async function refreshProxyLane() {
     }
   }
   renderAll();
-  if (state.pl.connected && !state.products.length) loadProducts();
 }
 
 /* accounts */
@@ -534,139 +493,20 @@ function renderMine() {
   }
 }
 
-/* buying */
+/* more IPs: ordered on proxylane.dev, never on this page */
 
-function wantedCount() {
-  const need = state.accounts.filter((row) => !healthy(row) && !state.chosen.has(keyOf(row))).length;
-  const coming = (state.pl.ips || []).filter((ip) => ip.pending).reduce((n, ip) => n + ip.count, 0);
-  const left = need - freeIps().length - coming;
-  state.nothingToBuy = left <= 0;
-  return Math.max(1, left);
-}
-
-let productsLoading = null;
-function loadProducts() {
-  productsLoading ??= loadProductsOnce().finally(() => { productsLoading = null; });
-  return productsLoading;
-}
-async function loadProductsOnce() {
-  if (state.products.length) return;
-  try {
-    const out = await api("api/proxylane/products");
-    state.products = (out.products || []).filter((p) => p.kind !== "subnet");
-  } catch { state.products = []; }
-  $("product").disabled = true;
-  renderBuy();
-}
-
-function renderBuy() {
-  const select = $("product");
-  const button = $("buy");
-  if (!state.pl.connected) {
-    select.disabled = true;
-    select.replaceChildren(el("option", { textContent: t("productLocked") }));
-    $("quote").hidden = true;
-    button.disabled = false;
-    button.textContent = t("connectToBuy");
-    button.onclick = () => connect(button);
-    return;
-  }
-  wantedCount();
-  if (select.disabled && state.products.length) {
-    select.disabled = false;
-    select.replaceChildren(...state.products.map((p) => el("option", { value: p.id, textContent: `${p.country} · ${p.name} · ${usd(p.price_per_ip_month_usd)}/mo${p.stock === "out" ? " · restock" : ""}` })));
-    $("quantity").value = wantedCount();
-    requote();
-  }
-  button.onclick = () => buyOrQuote(button);
-  if (!state.quote) button.textContent = t("pricing");
-}
-
-let quoteTimer = 0;
-function requote() {
-  clearTimeout(quoteTimer);
-  state.quote = null;
-  quoteTimer = setTimeout(async () => {
-    if (!state.pl.connected || !$("product").value) return;
-    const qty = Math.round(Number($("quantity").value));
-    if (!(qty >= 1)) {
-      $("quote").hidden = true;
-      showNote("buyNote", t("atLeastOne"));
-      $("buy").disabled = true;
-      $("buy").textContent = t("buyFor", { n: 0, ipWord: ipWord(0), usd: usd(0) });
-      return;
-    }
-    if (qty > 256) $("quantity").value = 256;
-    const q = await api("api/proxylane/quote", { product: $("product").value, quantity: $("quantity").value, days: $("days").value }).catch((e) => ({ error: e.message }));
-    state.quote = q;
-    const line = $("quote");
-    const button = $("buy");
-    line.hidden = false;
-    showNote("buyNote", "");
-    button.disabled = false;
-    if (q.error) {
-      line.textContent = t("error", { error: q.error });
-      button.textContent = t("pricing");
-      return;
-    }
-    if (q.balance_frozen) {
-      line.textContent = t("frozen");
-    } else if (q.enough_balance) {
-      const off = Math.round(100 - (100 * q.total_usd) / (q.subtotal_usd || q.total_usd));
-      line.textContent = t("quoteLine", { n: q.quantity, name: q.name, days: q.days, total: usd(q.total_usd) + (off > 0 ? ` (${t("discount", { pct: off })})` : ""), perIp: usd(q.price_per_ip_month_usd), after: usd(q.balance_after_usd) });
-    } else {
-      const off = Math.round(100 - (100 * q.total_usd) / (q.subtotal_usd || q.total_usd));
-      line.textContent = t("shortLine", { n: q.quantity, name: q.name, days: q.days, total: usd(q.total_usd) + (off > 0 ? ` (${t("discount", { pct: off })})` : ""), usd: usd(q.balance_usd), short: usd(q.shortfall_usd) });
-    }
-    if (q.stock === "low" || q.stock === "out") showNote("buyNote", `${q.name}: ${t("lowStock")}`);
-    else if (state.nothingToBuy) showNote("buyNote", t("nothingToBuy"));
-    state.confirming = false;
-    $("cancelBuy").hidden = true;
-    button.textContent = q.enough_balance ? t("buyFor", { n: q.quantity, ipWord: ipWord(q.quantity), usd: usd(q.total_usd) }) : t("addAndBuy", { usd: usd(Math.max(5, Math.ceil(q.shortfall_usd))) });
-    button.disabled = Boolean(q.balance_frozen);
-  }, 250);
-}
-
-async function buyOrQuote(button) {
-  const q = state.quote;
-  // The price on screen must be for exactly what the form says now.
-  const same = q && !q.error && q.product === $("product").value && Number(q.quantity) === Number($("quantity").value) && Number(q.days) === Number($("days").value);
-  if (!same) return requote();
-  if (!q.enough_balance) {
-    await busy(button, "connecting", async () => {
-      await api("api/proxylane/add-funds", { amountUsd: q.shortfall_usd });
-      for (let i = 0; i < 150; i++) {
-        await new Promise((r) => setTimeout(r, 3000));
-        const s = await api("api/proxylane").catch(() => null);
-        if (s?.connected && s.balanceUsd >= q.total_usd) {
-          state.pl = s;
-          renderMe();
-          break;
-        }
-      }
-    });
-    return requote();
-  }
-  if (!state.confirming) {
-    state.confirming = true;
-    button.textContent = t("confirmBuy", { usd: usd(q.total_usd) });
-    $("cancelBuy").hidden = false;
-    return;
-  }
-  state.confirming = false;
-  $("cancelBuy").hidden = true;
-  let done = null;
-  await busy(button, "buying", async () => {
-    done = await api("api/proxylane/buy", { product: q.product, quantity: q.quantity, days: q.days, expectedTotalCents: q.total_cents, key: crypto.randomUUID() });
-    await refreshProxyLane();
-  });
-  requote();
-  if (done) $("quantity").value = wantedCount();
-  if (done) setTimeout(() => showNote("buyNote", t("bought", { n: q.quantity, ipWord: ipWord(q.quantity), usd: usd(done.total_charged_usd ?? q.total_usd) })), 400);
-}
-
-for (const id of ["product", "quantity", "days"]) $(id).addEventListener("input", requote);
-$("cancelBuy").onclick = () => requote();
+let watchTimer = 0;
+$("getIps").onclick = async () => {
+  await api("api/proxylane/get-ips", { lang }).catch((e) => alert(t("error", { error: e.message })));
+  showNote("getNote", t("getOpened"));
+  // New IPs land in "Your static IPs" by themselves: look again every 30 s for 30 min.
+  clearInterval(watchTimer);
+  let left = 60;
+  watchTimer = setInterval(() => {
+    if (--left < 0) return clearInterval(watchTimer);
+    if (state.pl.connected) refreshProxyLane();
+  }, 30000);
+};
 
 /* give every account its own IP */
 
@@ -680,10 +520,7 @@ $("giveAll").onclick = () => busy($("giveAll"), "checking", async () => {
     const coming = (state.pl.ips || []).filter((ip) => ip.pending).reduce((n, ip) => n + ip.count, 0);
     const toBuy = Math.max(0, out.missing - coming);
     showNote("accountsNote", toBuy === 0 ? (out.picked ? t("pickedAll", { k: out.picked, ipWord: ipWord(out.picked) }) : t("covered")) : out.picked ? t("picked", { k: out.picked, ipWord: ipWord(out.picked), n: toBuy }) : t("noNameless", { n: toBuy }));
-    $("quantity").value = Math.max(1, toBuy);
-    state.nothingToBuy = toBuy === 0;
-    requote();
-    $("buy").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (toBuy > 0) $("getIps").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 });
 
@@ -732,7 +569,6 @@ function renderAll() {
   renderMe();
   renderAccounts();
   renderMine();
-  renderBuy();
 }
 
 $("checkAll").onclick = () => busy($("checkAll"), "checking", async () => {

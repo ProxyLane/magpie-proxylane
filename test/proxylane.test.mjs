@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtemp, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createAccountRoutes, ipsFrom, markUse, noteFor } from "../lib/account-routes.mjs";
+import { createAccountRoutes, GET_IPS, ipsFrom, markUse, noteFor } from "../lib/account-routes.mjs";
 import { createProxyLane, originFrom } from "../lib/proxylane.mjs";
 
 /** A ProxyLane that speaks OAuth and MCP, recording what it was asked. */
@@ -121,7 +121,8 @@ describe("static IPs", () => {
     };
     const route = createAccountRoutes({ proxylane, open: () => {}, getAccounts: () => accounts });
     const state = await (await route(new Request("http://127.0.0.1:3519/api/proxylane"), new URL("http://127.0.0.1:3519/api/proxylane"))).json();
-    expect(state).toMatchObject({ connected: true, email: "me@x.com", balanceUsd: 12.5 });
+    expect(state).toMatchObject({ connected: true, email: "me@x.com" });
+    expect(state).not.toHaveProperty("balanceUsd");
 
     const plan = await (await route(new Request("http://127.0.0.1:3519/api/proxylane/plan", { method: "POST", body: "{}" }), new URL("http://127.0.0.1:3519/api/proxylane/plan"))).json();
     expect(plan.plan.map((p) => [p.account, p.keep, p.ip])).toEqual([["me@x.com", true, null], ["ops@x.com", false, "2.2.2.2"]]);
@@ -171,12 +172,20 @@ describe("static IPs", () => {
     expect(twins.map((r) => noteFor(r, twins))).toEqual(["Agent server (Claude)", "Agent server (Codex)"]);
   });
 
-  test("buying passes the quoted total and a one-time key, so a price change or a double click can't charge twice", async () => {
+  test("the page can't order or pay: more IPs open proxylane.dev in the browser", async () => {
     const calls = [];
-    const proxylane = { signedIn: async () => true, call: async (name, args) => (calls.push([name, args]), { order_id: "o-1" }) };
-    const route = createAccountRoutes({ proxylane, open: () => {}, getAccounts: () => [] });
-    const req = new Request("http://127.0.0.1:3519/api/proxylane/buy", { method: "POST", body: JSON.stringify({ product: "isp_us", quantity: 2, days: 30, expectedTotalCents: 1580, key: "k-12345678" }) });
-    await route(req, new URL(req.url));
-    expect(calls[0]).toEqual(["isp_place_order", { product: "isp_us", quantity: 2, days: 30, expected_total_cents: 1580, idempotency_key: "k-12345678" }]);
+    const opened = [];
+    const proxylane = { signedIn: async () => true, call: async (name, args) => (calls.push([name, args]), {}) };
+    const route = createAccountRoutes({ proxylane, open: (link) => opened.push(link), getAccounts: () => [] });
+    for (const path of ["buy", "quote", "add-funds", "products"]) {
+      const req = new Request(`http://127.0.0.1:3519/api/proxylane/${path}`, { method: "POST", body: JSON.stringify({ product: "isp_us", quantity: 2, days: 30, expectedTotalCents: 1580, key: "k-1", amountUsd: 10 }) });
+      expect((await route(req, new URL(req.url))).status).toBe(404);
+    }
+    expect(calls).toEqual([]);
+    for (const lang of ["en", "zh"]) {
+      const req = new Request("http://127.0.0.1:3519/api/proxylane/get-ips", { method: "POST", body: JSON.stringify({ lang }) });
+      expect((await (await route(req, new URL(req.url))).json()).url).toBe(GET_IPS[lang]);
+    }
+    expect(opened).toEqual(["https://proxylane.dev/go/magpie-ips", "https://proxylane.dev/go/magpie-ips-zh"]);
   });
 });

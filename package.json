@@ -1,7 +1,7 @@
 {
   "name": "magpie-proxylane",
-  "version": "0.2.3",
-  "description": "One static IP per AI account in magpie: see where each account leaves from, give each its own IP, buy more from your ProxyLane balance.",
+  "version": "0.3.0",
+  "description": "One static IP per AI account in magpie: see where each account leaves from and give each its own ProxyLane static IP.",
   "type": "module",
   "main": "./index.mjs",
   "files": [
@@ -39,8 +39,8 @@
     "name": "ProxyLane",
     "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOSIgZmlsbD0iIzFiMWIxYiIvPjxwYXRoIGQ9Ik0xMCAzMFYxMGg5YzkgMCA5IDEzIDAgMTNoLTltMTAgN2gxME0yNiAxMGg0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+PC9zdmc+",
     "summary": {
-      "en": "One static IP per AI account: check, give, label and buy without leaving magpie.",
-      "zh": "每个 AI 账号一个静态 IP：检查、分配、标注和购买，不用离开 magpie。"
+      "en": "One static IP per AI account: check, give and label without leaving magpie.",
+      "zh": "每个 AI 账号一个静态 IP：检查、分配和标注，不用离开 magpie。"
     },
     "page": {
       "title": "ProxyLane",

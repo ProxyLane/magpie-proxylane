@@ -59,16 +59,12 @@ a { color: var(--accent); }
 .locked p { margin: 0; }
 .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--c, #8a94a3) 16%, transparent); color: var(--c, #5f6b7a); }
 .free { color: var(--good); font-weight: 600; }
-.buy { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-top: 10px; }
-.buy label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
-.buy select, .buy input, td select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--fg); min-width: 0; }
+td select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--fg); min-width: 0; }
 td select { max-width: 230px; }
-.quote { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
-.quote b { font-size: 15px; }
 details { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 16px; background: var(--panel); }
 summary { cursor: pointer; font-weight: 600; }
 .cell-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-@media (max-width: 640px) { .buy { grid-template-columns: 1fr; } header { flex-wrap: wrap; } }
+@media (max-width: 640px) { header { flex-wrap: wrap; } }
 .one { white-space: nowrap; }
 .mark { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; color: #fff; font-size: 11px; font-weight: 700; margin-right: 8px; vertical-align: -3px; }
 .plan { margin-left: 6px; font-size: 12px; }

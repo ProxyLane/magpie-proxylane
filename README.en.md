@@ -17,7 +17,7 @@
 
 **One static IP per AI account, without leaving [magpie](https://usemagpie.ai).**
 
-Claude, Codex and ChatGPT accounts that leave from your own computer, or share one IP, are the ones that get flagged. This plugin shows where each account really leaves from, gives each its own clean static IP, and buys more when you run short.
+Claude, Codex and ChatGPT accounts that leave from your own computer, or share one IP, are the ones that get flagged. This plugin shows where each account really leaves from, and gives each its own clean static IP.
 
 <p align="center">
   <a href="https://youtu.be/3dix9-KkTjs"><img src="docs/demo-poster.png" alt="The plugin page: accounts, where each leaves from, and a static IP for each. Click to watch the 30-second demo" width="100%" /></a>
@@ -39,7 +39,7 @@ Then open **Plugins › ProxyLane** in magpie.
 | 🔗 **Connect** | Sign in to ProxyLane once in your browser. No API keys. |
 | 🎯 **Give** | One click picks a free static IP for every account that needs one. Copy it into the account's proxy in magpie. |
 | 🏷️ **Labels** | Your static IPs with their labels and who uses each. An IP you give an account is named after it; your own labels stay. |
-| 🛒 **Buy** | Short of IPs? Price, confirm and pay from your ProxyLane balance right on the page. |
+| ↗️ **More IPs** | Short of IPs? The page opens proxylane.dev in your browser; new IPs show up on the page once ready. Nothing is bought or paid inside magpie. |
 
 Have proxies from somewhere else? Paste a list under **Have proxies from somewhere else?** and the plugin checks each one and matches them to accounts, one IP each.
 
@@ -47,7 +47,7 @@ Have proxies from somewhere else? Paste a list under **Have proxies from somewhe
 
 - Account emails, keys and prompts never leave your computer.
 - Exit IPs come from `proxylane.dev/tools/api/my-ip`, asked through each proxy.
-- Signed in, the plugin uses ProxyLane's MCP tools for your static IPs, labels and orders. The sign-in token stays in magpie's config folder, readable by you only.
+- Signed in, the plugin uses ProxyLane's MCP tools to read your static IPs and set their labels. The sign-in token stays in magpie's config folder, readable by you only.
 - The page is served on `127.0.0.1:3519` (option `port`) and answers this computer only.
 
 ## Clean static IPs
