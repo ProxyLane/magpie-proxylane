@@ -39,7 +39,7 @@ Then open **Plugins › ProxyLane** in magpie.
 | 🔗 **Connect** | Sign in to ProxyLane once in your browser. No API keys. |
 | 🎯 **Give** | One click picks a free static IP for every account that needs one. Copy it into the account's proxy in magpie. |
 | 🏷️ **Labels** | Your static IPs with their labels and who uses each. An IP you give an account is named after it; your own labels stay. |
-| ↗️ **More IPs** | Short of IPs? The page opens proxylane.dev in your browser; new IPs show up on the page once ready. Nothing is bought or paid inside magpie. |
+| ↗️ **More IPs** | Short of IPs? The page opens proxylane.dev in your browser; new IPs show up on the page once ready. Nothing is bought or paid inside magpie. Code `MAGPIE20` takes 20% off your first order there. |
 
 Have proxies from somewhere else? Paste a list under **Have proxies from somewhere else?** and the plugin checks each one and matches them to accounts, one IP each.
 

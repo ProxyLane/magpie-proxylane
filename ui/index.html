@@ -49,14 +49,23 @@
   <section>
     <h2 data-t="getTitle"></h2>
     <p class="muted" data-t="getLead"></p>
-    <div class="bar end">
+    <div class="offer">
+      <span class="promo"><span data-t="promoLabel"></span> <code class="code" data-promo></code> <button class="copy-code" data-t="copyCode"></button></span>
       <button id="getIps" class="primary" data-t="getIps"></button>
     </div>
     <p id="getNote" class="note" hidden></p>
   </section>
 
-  <details>
+  <details id="paste">
     <summary data-t="pasteTitle"></summary>
+    <div class="offer callout">
+      <div class="grow">
+        <b data-t="needProxies"></b>
+        <div class="muted small" data-t="needProxiesLead"></div>
+        <span class="promo"><span data-t="promoLabel"></span> <code class="code" data-promo></code> <button class="copy-code" data-t="copyCode"></button></span>
+      </div>
+      <button id="getProxies" class="primary" data-t="getProxies"></button>
+    </div>
     <p class="muted" data-t="matchLead"></p>
     <textarea id="lines" rows="5" spellcheck="false" autocomplete="off"></textarea>
     <div class="bar">

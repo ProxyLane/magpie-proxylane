@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtemp, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createAccountRoutes, GET_IPS, ipsFrom, markUse, noteFor } from "../lib/account-routes.mjs";
+import { createAccountRoutes, GET_LINKS, ipsFrom, markUse, noteFor } from "../lib/account-routes.mjs";
 import { createProxyLane, originFrom } from "../lib/proxylane.mjs";
 
 /** A ProxyLane that speaks OAuth and MCP, recording what it was asked. */
@@ -182,10 +182,17 @@ describe("static IPs", () => {
       expect((await route(req, new URL(req.url))).status).toBe(404);
     }
     expect(calls).toEqual([]);
-    for (const lang of ["en", "zh"]) {
-      const req = new Request("http://127.0.0.1:3519/api/proxylane/get-ips", { method: "POST", body: JSON.stringify({ lang }) });
-      expect((await (await route(req, new URL(req.url))).json()).url).toBe(GET_IPS[lang]);
+    for (const what of ["ips", "proxies"]) {
+      for (const lang of ["en", "zh"]) {
+        const req = new Request("http://127.0.0.1:3519/api/proxylane/get-ips", { method: "POST", body: JSON.stringify({ what, lang }) });
+        expect((await (await route(req, new URL(req.url))).json()).url).toBe(GET_LINKS[what][lang]);
+      }
     }
-    expect(opened).toEqual(["https://proxylane.dev/go/magpie-ips", "https://proxylane.dev/go/magpie-ips-zh"]);
+    expect(opened).toEqual([
+      "https://proxylane.dev/go/magpie-ips",
+      "https://proxylane.dev/go/magpie-ips-zh",
+      "https://proxylane.dev/go/magpie-proxies",
+      "https://proxylane.dev/go/magpie-proxies-zh",
+    ]);
   });
 });

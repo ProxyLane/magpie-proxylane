@@ -75,6 +75,12 @@ const T = {
     getLead: "Home ISP IPs that never change, one per account. Order them on proxylane.dev; they show up here once ready.",
     getIps: "Get static IPs on proxylane.dev ↗",
     getOpened: "Opened proxylane.dev in your browser. New IPs appear under Your static IPs when they're ready.",
+    promoLabel: "−20% on your first order with",
+    copyCode: "Copy code",
+    codeCopied: "Copied",
+    needProxies: "Need proxies?",
+    needProxiesLead: "Static ISP, residential and mobile IPs on proxylane.dev.",
+    getProxies: "Get proxies on proxylane.dev ↗",
     ip1: "IP",
     ipMany: "IPs",
     stWaiting: "Paste in magpie",
@@ -171,6 +177,12 @@ const T = {
     getLead: "不会变的家庭宽带 IP，一个账号一个。在 proxylane.dev 下单，就绪后会显示在这里。",
     getIps: "前往 proxylane.dev 获取静态 IP ↗",
     getOpened: "已在浏览器打开 proxylane.dev。新 IP 就绪后会出现在“你的静态 IP”里。",
+    promoLabel: "首单立减 20%，优惠码",
+    copyCode: "复制优惠码",
+    codeCopied: "已复制",
+    needProxies: "需要代理？",
+    needProxiesLead: "proxylane.dev 提供静态 ISP、住宅和移动 IP。",
+    getProxies: "前往 proxylane.dev 获取代理 ↗",
     ip1: "IP",
     ipMany: "IP",
     stWaiting: "去 magpie 粘贴",
@@ -495,9 +507,21 @@ function renderMine() {
 
 /* more IPs: ordered on proxylane.dev, never on this page */
 
+/** First-order discount on proxylane.dev (residential, mobile and static ISP). Only text to copy here. */
+const PROMO = "MAGPIE20";
+for (const node of document.querySelectorAll("[data-promo]")) node.textContent = PROMO;
+for (const b of document.querySelectorAll("button.copy-code")) {
+  b.onclick = async () => {
+    await copyText(PROMO);
+    b.textContent = t("codeCopied");
+    setTimeout(() => { b.textContent = t("copyCode"); }, 1500);
+  };
+}
+$("getProxies").onclick = () => api("api/proxylane/get-ips", { what: "proxies", lang }).catch((e) => alert(t("error", { error: e.message })));
+
 let watchTimer = 0;
 $("getIps").onclick = async () => {
-  await api("api/proxylane/get-ips", { lang }).catch((e) => alert(t("error", { error: e.message })));
+  await api("api/proxylane/get-ips", { what: "ips", lang }).catch((e) => alert(t("error", { error: e.message })));
   showNote("getNote", t("getOpened"));
   // New IPs land in "Your static IPs" by themselves: look again every 30 s for 30 min.
   clearInterval(watchTimer);
@@ -566,6 +590,7 @@ function applyAccounts(data) {
 }
 
 function renderAll() {
+  if (!state.pl.connected) $("paste").open = true;
   renderMe();
   renderAccounts();
   renderMine();
